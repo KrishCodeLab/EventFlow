@@ -74,6 +74,8 @@ describe('events', () => {
   test('lists events with their registration counts', async () => {
     const event1 = await createEvent({ title: 'Node Meetup' });
     const event2 = await createEvent({ title: 'React Meetup' });
+    const event3 = await createEvent({ title: 'Python Meetup' });
+
 
     await request(app)
       .post(`/api/events/${event1._id}/register`)
@@ -99,6 +101,10 @@ describe('events', () => {
         expect.objectContaining({
           _id: event2._id,
           registrationCount: 1,
+        }),
+        expect.objectContaining({
+          _id: event3._id,
+          registrationCount: 0,
         }),
       ])
     );
