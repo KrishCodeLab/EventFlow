@@ -76,7 +76,6 @@ describe('events', () => {
     const event2 = await createEvent({ title: 'React Meetup' });
     const event3 = await createEvent({ title: 'Python Meetup' });
 
-
     await request(app)
       .post(`/api/events/${event1._id}/register`)
       .send({ name: 'Krishna', email: 'krishna@example.com' });
